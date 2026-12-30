@@ -334,10 +334,77 @@ footer p {
     padding: 22px 18px;
   }
 }
+/* AUTOMATISCHER WILLKOMMENSBILDSCHIRM */
+#splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: grid;
+  place-items: center;
+  padding: 28px;
+  text-align: center;
+  color: #fff;
+  background: linear-gradient(135deg, rgba(28, 54, 43, .28), rgba(28, 54, 43, .48)),
+              url("uke-treff-startbild.webp") center / cover no-repeat;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .8s ease, visibility .8s ease;
+}
+#splash-screen.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+.splash-content {
+  width: min(760px, 100%);
+  padding: clamp(24px, 5vw, 48px);
+  border: 1px solid rgba(255,255,255,.48);
+  border-radius: 28px;
+  background: rgba(37, 56, 44, .30);
+  box-shadow: 0 14px 50px rgba(0,0,0,.14);
+  backdrop-filter: blur(3px);
+  text-shadow: 0 2px 12px rgba(0,0,0,.35);
+}
+.splash-kicker {
+  margin: 0 0 12px;
+  font-size: clamp(1rem, 2.5vw, 1.3rem);
+  font-weight: bold;
+  letter-spacing: .08em;
+}
+.splash-content h1 {
+  margin: 0;
+  color: #fff;
+  font-size: clamp(2.7rem, 9vw, 5.8rem);
+  line-height: 1.02;
+  letter-spacing: -.04em;
+}
+.splash-tagline {
+  margin: 20px 0 0;
+  font-size: clamp(1.05rem, 3vw, 1.5rem);
+  font-weight: bold;
+}
+.splash-note {
+  margin: 18px 0 0;
+  font-size: .95rem;
+}
+@media (prefers-reduced-motion: reduce) {
+  #splash-screen { transition-duration: .15s; }
+}
+
 </style>
 </head>
 
 <body>
+
+<div id="splash-screen" role="region" aria-label="Willkommen beim Uke-Treff Landshut">
+  <div class="splash-content">
+    <p class="splash-kicker">🌻 🪕 🎵 WILLKOMMEN</p>
+    <h1>Uke-Treff<br>Landshut</h1>
+    <p class="splash-tagline">Gemeinsam ukeln macht glücklich!</p>
+    <p class="splash-note">100 % Hobby · 100 % kostenlos · 100 % Freude</p>
+  </div>
+</div>
+
 
 <header>
   <a class="logo" href="#">🪕 Uke-Treff Landshut</a>
@@ -605,6 +672,16 @@ footer p {
 </footer>
 
 <script>
+
+// Willkommensbildschirm nach kurzer Begrüßung automatisch ausblenden
+window.addEventListener("load", () => {
+  const splash = document.getElementById("splash-screen");
+  window.setTimeout(() => {
+    splash.classList.add("is-hidden");
+    window.setTimeout(() => splash.remove(), 900);
+  }, 2800);
+});
+
 
 // =====================================
 // TERMINE BEARBEITEN
